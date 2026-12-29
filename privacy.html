@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>TabVault Privacy Policy | KaiYo Labs</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--text:#1b1f24;--muted:#5f6b7a;--border:#d9dee5;--accent:#1f6feb}
+@media (prefers-color-scheme: dark){:root{--bg:#0d1117;--surface:#161b22;--text:#e6edf3;--muted:#8b949e;--border:#30363d;--accent:#388bfd}}
+*{box-sizing:border-box}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+:root{--accent:#1259c3}
+@media(prefers-color-scheme:dark){:root{--accent:#6cb0ff;--muted:#aab4c0}}
+nav,footer{max-width:760px;margin:24px auto 0;padding:0 4px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer{margin-bottom:32px;color:var(--muted);font-size:14px}
+@media(max-width:600px){nav,footer{padding:0 16px}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif}
+main{max-width:760px;margin:32px auto;padding:28px 32px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:20px;margin:28px 0 8px;padding-top:8px;border-top:1px solid var(--border)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:0 4px;word-break:break-all}
+@media (max-width:600px){main{margin:0;border-radius:0;border-left:0;border-right:0;padding:20px 16px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<nav aria-label="Site"><a href="./index.html">← Back to TabVault</a><span>KaiYo Labs</span></nav>
+<main>
+<h1>TabVault Privacy Policy</h1>
+<p>Publisher: KaiYo Labs<br>Effective date: December 29, 2026</p>
+<p>TabVault — Crash-Proof Tab &amp; Session Manager is a Google Chrome extension published by KaiYo Labs that saves, protects and restores your open windows, tabs and tab groups as local session snapshots. This policy explains what TabVault stores, where it is stored, and the one optional case in which it contacts a server.</p>
+<h2>Summary</h2>
+<ul>
+<li>TabVault does not require an account and does not ask for your name or email.</li>
+<li>Your browsing, tab and session data stays 100% local in IndexedDB and <code>chrome.storage.local</code>. It is never transmitted.</li>
+<li>TabVault has no analytics, advertising or tracking.</li>
+<li>TabVault does not sell, rent or share your data.</li>
+<li>The only network request TabVault makes is optional Pro license key validation with Polar.sh.</li>
+</ul>
+<h2>What TabVault stores on your device</h2>
+<p>When TabVault takes a snapshot (automatically, when you save a named session, before an extension update, before a restore, or at browser startup), it records:</p>
+<ul>
+<li>the address (URL) and title of each open tab in your normal browser windows;</li>
+<li>each tab&#x27;s position, pinned state and active state;</li>
+<li>Chrome Tab Group names, colors and collapsed state;</li>
+<li>window order and window state;</li>
+<li>the time of the snapshot, the reason it was taken, an optional name you give it, and a SHA-256 checksum.</li>
+</ul>
+<p>TabVault does not read the content of web pages.</p>
+<p>This data is stored locally in the extension&#x27;s IndexedDB database (<code>tabvault_db</code>). A mirror of the most recent snapshots, your settings, the storage schema version and your Pro license state are stored in <code>chrome.storage.local</code>. Records that fail checksum verification are kept locally in a quarantine area so they can be shown in diagnostics.</p>
+<p>Your browsing data, tab URLs, titles, tab groups and session snapshots are stored 100% locally in IndexedDB and <code>chrome.storage.local</code>. TabVault never transmits this data to KaiYo Labs, Polar.sh or any other server. TabVault does not save Incognito windows.</p>
+<h2>Backup files</h2>
+<p>You can export your snapshots as JSON or HTML files. When you click &quot;Save JSON to Downloads&quot;, or when you enable Pro scheduled local auto-backup, TabVault writes the file into the <code>TabVault-Backups</code> folder inside your Downloads folder. These files stay on your computer. TabVault does not upload them. If you copy a backup file somewhere else, that copy is under your control.</p>
+<p>When you import a backup file, TabVault checks its SHA-256 checksums and adds the verified snapshots as new local records.</p>
+<h2>Network requests</h2>
+<p>The only network request the TabVault extension makes is when a Pro user activates or revalidates a license key. It sends a <code>POST</code> request to <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code> with only <code>{ key, organization_id }</code>:</p>
+<ul>
+<li>Endpoint: <code>POST https://api.polar.sh/v1/customer-portal/license-keys/validate</code></li>
+<li>When: when you enter a license key and click Activate, and periodically (about once a day) to re-check a key that is already activated.</li>
+<li>What is sent: the license key you entered (<code>key</code>) and TabVault&#x27;s Polar organization id (<code>organization_id</code>).</li>
+<li>What is not sent: your tabs, URLs, titles, tab groups, snapshots or backup files.</li>
+</ul>
+<p>If you never enter a license key, the TabVault extension makes no requests to Polar.sh. If Polar.sh cannot be reached, an already activated Pro license keeps working locally for up to 7 days.</p>
+<p>If you click a purchase link, your browser opens a Polar.sh checkout page. Purchases are handled by Polar.sh as merchant of record under Polar.sh&#x27;s own privacy policy. TabVault itself does not receive your payment details.</p>
+<p>As with any website request, Polar.sh&#x27;s servers receive standard connection information such as your IP address.</p>
+<h2>Data sharing and sale</h2>
+<p>TabVault does not sell or transfer your data to third parties, does not use it for advertising, and does not use it for credit or lending decisions. Data is not used for purposes unrelated to saving and restoring your sessions.</p>
+<h2>Retention and deletion</h2>
+<ul>
+<li>On the Free tier, automatic snapshots (automatic and startup snapshots) are trimmed to the newest 10. Named sessions, pre-update snapshots and pre-restore snapshots are not trimmed automatically.</li>
+<li>On Pro, automatic snapshots are not trimmed.</li>
+<li>On Free, up to 3 automatic pre-close recovery anchors are kept for 7 days, or until the lost session is recovered.</li>
+<li>You can delete individual snapshots from the dashboard.</li>
+<li>Uninstalling TabVault removes the extension&#x27;s local data from that browser profile. Backup files you exported to your Downloads folder are not removed by uninstalling; delete them yourself if you want.</li>
+<li>&quot;Remove license from this browser&quot; deletes the stored license key from the extension.</li>
+</ul>
+<h2>Security</h2>
+<p>Every snapshot carries a SHA-256 checksum. TabVault verifies snapshots when writing and reading them, keeps a second local copy of recent snapshots, and rejects backup files whose checksums do not match. This protects against accidental corruption; it is not encryption. Anyone with access to your computer&#x27;s user profile could read locally stored data, so protect your device with your operating system&#x27;s normal account security.</p>
+<h2>This website and support email</h2>
+<p>This website is hosted on GitHub Pages and contains no analytics, advertising or cookies. As with other websites, GitHub receives standard connection information, such as your IP address, when you visit. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+<p>If you email KaiYo Labs for support, we receive your email address and the contents of your message and use them only to respond to you and resolve your request. Please do not send backup files containing private browsing data.</p>
+<h2>Children</h2>
+<p>TabVault is a general-purpose browser tool and is not directed at children. It does not knowingly collect personal information from anyone.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the updated version will be posted at this address with a new effective date.</p>
+<h2>Contact</h2>
+<p>Questions about this policy can be sent to KaiYo Labs at <a href="mailto:as01277284086@gmail.com">as01277284086@gmail.com</a>.</p>
+<p><a href="./index.html">← Back to TabVault home</a></p>
+</main>
+<footer><span>© 2026 KaiYo Labs</span><a href="./index.html">TabVault home</a></footer>
+</body>
+</html>
